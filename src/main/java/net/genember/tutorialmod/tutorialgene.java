@@ -1,6 +1,10 @@
 package net.genember.tutorialmod;
 
 import com.mojang.logging.LogUtils;
+
+import net.genember.item.ModCreativeModTAbs;
+import net.genember.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -22,6 +26,12 @@ public class tutorialgene {
     public tutorialgene() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+
+        ModCreativeModTAbs.register(modEventBus);
+        
+     ModItems.register(modEventBus);
+
+
         modEventBus.addListener(this::commonSetup);
 
         MinecraftForge.EVENT_BUS.register(this);
@@ -34,6 +44,11 @@ public class tutorialgene {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.MARIJUANA);
+            event.accept(ModItems.MARIJUANA);
+        }
 
     }
 
